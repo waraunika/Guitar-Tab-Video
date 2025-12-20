@@ -1,0 +1,94 @@
+\documentclass[12pt]{article}
+\usepackage{hyperref}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage[left=2.54cm, top=1.5cm, right=1.5cm, bottom=1.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{xparse}
+\usepackage{inconsolata}
+\usepackage{enumitem, float, tabularx}
+\parindent 0px
+\newcommand{\super}[1]{\textsuperscript{#1}}
+\newcommand{\sub}[1]{\textsubscript{#1}}
+\newcommand{\enter}{\textcolor{white}{1}}
+\ExplSyntaxOn
+
+\NewDocumentCommand{\bo}{m}
+ {
+   \bold_commas:n { #1 }
+ }
+
+\cs_new:Npn \bold_commas:n #1
+ {
+   \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
+   \seq_map_indexed_function:NN \l_tmpa_seq \__bold_commas_aux:nn
+ }
+
+\cs_new:Npn \__bold_commas_aux:nn #1 #2
+ {
+   \textbf{#2}
+   \int_compare:nNnTF { #1 } < { \seq_count:N \l_tmpa_seq }
+     { , }
+     { }
+ }
+
+\ExplSyntaxOff
+
+\begin{document}
+\enter
+\vspace{1cm}
+\begin{center}
+
+\huge{\textbf{Tribhuvan University}}\\
+\LARGE{Institute of Engineering}\\
+\LARGE{Pulchowk Campus}\\
+
+\vspace{1cm}
+\includegraphics[width=2.5in]{TU_Logo.png}\\[10pt]
+\begin{center}
+{\centering {\large Concept Note for:\\}}
+\rule{12cm}{0.4pt}
+\\[10pt]\textbf{Guitar Audio Restoration\\Using Video and Scrambled Audio}\\
+\rule{12cm}{0.4pt}
+\end{center}
+\end{center}
+\vspace{1cm}
+
+{\Large \underline{Submitted by}:} \hspace{7.5cm}{\Large \underline{Submitted to}:}\\[4pt]
+{\large Anurag Shrestha \hspace{1.2cm} (007) \hspace{4.1cm} Department of Electronics\\
+Arun Pankaj Bhatta \hspace{0.4cm} (008) \hspace{4.1cm} \& Computer Engineering\\
+Bhushan Nepal \hspace{1.6cm} (014) \\
+Prajit Thapa \hspace{2cm} (023) \\
+Class- 079BEIAB}
+
+\pagebreak
+
+\section*{Project Title}
+{\large{\textbf{Guitar Audio Restoration Using Video and Scrambled Audio}}
+
+\section*{Project Cluster}
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item AIML
+    \item ANLP
+\end{itemize}
+
+\section*{Team Members}
+\begin{itemize}[noitemsep, topsep=0pt]
+    \item Anurag Shrestha \hspace{1.8cm} (079BEI007)
+    \item Arun Pankaj Bhatta \hspace{1cm} (079BEI008)
+    \item Bhushan Nepal \hspace{2.15cm} (079BEI014)
+    \item Prajit Thapa \hspace{2.6cm} (079BEI023)
+\end{itemize}
+
+\section*{Project Overview}
+There are many instances were a musical performance needs to be restored. Often people finding themselves in the need of reconstruction of lost or scratched audio. Using this concept, this project proposes a AI/ML based solution to the problem.
+
+\section*{Motivation}
+
+\section*{Implementation Plan}
+
+\section*{Use Cases}
+
+\section*{Resources Required}
+
+\end{document}
