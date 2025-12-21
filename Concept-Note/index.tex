@@ -48,7 +48,7 @@
 \begin{center}
 {\centering {\large Concept Note for:\\}}
 \rule{12cm}{0.4pt}
-\\[10pt]\textbf{Guitar Audio Restoration\\Using Video and Scrambled Audio}\\
+\\[10pt]\textbf{Guitar Audio Restoration\\Using Video and Broken Audio}\\
 \rule{12cm}{0.4pt}
 \end{center}
 \end{center}
@@ -64,7 +64,7 @@ Class- 079BEIAB}
 \pagebreak
 
 \section*{Project Title}
-{\large{\textbf{Guitar Audio Restoration Using Video and Scrambled Audio}}
+{\large{\textbf{Guitar Audio Restoration Using Video and Broken Audio}}
 
 \section*{Project Cluster}
 \begin{itemize}[noitemsep, topsep=0pt]
@@ -81,14 +81,41 @@ Class- 079BEIAB}
 \end{itemize}
 
 \section*{Project Overview}
-There are many instances were a musical performance needs to be restored. Often people finding themselves in the need of reconstruction of lost or scratched audio. Using this concept, this project proposes a AI/ML based solution to the problem.
+There are many instances where a musical performance needs to be restored. Often people finding themselves in the need of reconstruction of lost or scratched audio. Using this scenario as the primary problem to be solved, this project proposes an AI/ML based solution to the problem.\\[1pt]
+In unconstrained audio recording environments, there are often limitations to the quality available in the recording setup, as well the recorded audio. This project focuses on guitar recordings. Post-processing of scrambled audio is limited by precisions of traditional methods, as the degraded quality doesn't allow for mixing, or enhancement by EQ'ing. The problem arises due to lack of musical context present in the enhancer or the frequency components being unbalanced for any adjustment during mixing. Thus, a more robust, as well as adaptive technique is required.\\[1pt]
+This project aims to restore said broken or scrambled audio with the aid of both, audio and visual information using concept of AUDEO[1] (\textit{reference}) extracted from stable guitar performance video.
+
+\section*{Objectives}
+\begin{enumerate}[noitemsep, topsep=0pt]
+  \item To analyze characteristics of broken/scrambled guitar audio.
+
+  \item To analyze finger movement via Support Vector Mapping (SVM).
+
+  \item To construct the missing portion or reconstruct degraded portion of guitar audio.
+\end{enumerate}
 
 \section*{Motivation}
 
 \section*{Implementation Plan}
+\begin{enumerate}[noitemsep, topsep=0pt]
+  \item Data collection and dataset preparation of intact recorded audio for training, scrambled recorded audio for testing, with intact video for both training and audio. 
+
+  \item Development of an Audio/Visual Architecture of proposed Model with various concepts such as DLL, CNN, FTFT, etc. to train and test the data on.
+
+  \item Training and optimization of the proposed Model with the dataset and validation with human supervising.
+
+  \item Model testing and evaluation against scrambled audio.
+
+  \item Rate of success of reconstructed audio is measured against the expected outcome.
+\end{enumerate}
 
 \section*{Use Cases}
+The proposed system is expected to be used by professional guitarists to restore broken or scrambled guitar audio of their A/V recordings.
 
 \section*{Resources Required}
+\begin{itemize}[noitemsep]
+  \item Powerful GPUs - For training the proposed model.
 
+  \item Access to Cloud Computing - in case, the locally sourced GPUs are not able to suffice the expensive computations.
+\end{itemize}
 \end{document}
