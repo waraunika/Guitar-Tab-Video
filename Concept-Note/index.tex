@@ -1,6 +1,9 @@
 \documentclass[12pt]{article}
 \usepackage{graphicx}
 \usepackage{tikz}
+\usepackage{cite}
+\usepackage{url}
+\bibliographystyle{plain}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning}
 \usepackage{enumitem}
 \usepackage[left=2.54cm, top=1.5cm, right=1.5cm, bottom=1.5cm]{geometry}
@@ -15,7 +18,7 @@
 		fill=orange!30
 	},
 	io/.style={
-		rounded rectangle,
+		rectangle,
 		minimum width=3cm,
 		minimum height=1cm,
 		align=center,
@@ -79,11 +82,11 @@ Class- 079BEIAB}
 \end{itemize}
 
 \section*{Project Overview}
-  Audio restoration in musical performances presents significant challenges, particularly when dealing with degraded recordings. This project addresses the reconstruction of lost or scrambled guitar audio using an AI/ML approach that leverages both audio and visual information. Traditional post-processing methods are often inadequate due to limitations in recording setups and the inherent complexity of guitar audio characteriscs and musical context.
+  Audio restoration in musical performances presents significant challenges, particularly when dealing with degraded recordings \cite{benetos2019automatic}. This project addresses the reconstruction of lost or scrambled guitar audio using an AI/ML approach that leverages both audio and visual information. Traditional post-processing methods are often inadequate due to limitations in recording setups and the inherent complexity of guitar audio characteriscs and musical context.
 
-  Guitar audio restoration is complicated by the instrument's unique properties: six strings producing overlapping pitch ranges with distinct timbral qualities. This project proposes a novel solution inspired by the AUDEO framework, utilizing visual information from guitar performance videos to complement the damaged audio. By analyzing finger movements and correlating them with audio patterns, we aim to develop a robus, adaptive system capable of reconstructing missing or degraded audio segments. The apporach focuses on stabilized video performances to establish a foundation for more complex, real-world applications in the future.
+  Guitar audio restoration is complicated by the instrument's unique properties: six strings producing overlapping pitch ranges with distinct timbral qualities \cite{meseguer2020guitar}. This project proposes a novel solution inspired by the AUDEO framework \cite{su2020audeo}, utilizing visual information from guitar performance videos to complement the damaged audio. By analyzing finger movements and correlating them with audio patterns, we aim to develop a robus, adaptive system capable of reconstructing missing or degraded audio segments. The apporach focuses on stabilized video performances to establish a foundation for more complex, real-world applications in the future.
 
-  The implementation involves developing a multimodal architecture combining deep learning techniques to process synchrnozied audio-visual data. This method represents an advancement over current transcription tools, which frequently fail to accurately capture guitar performances due to the instrument's polyphonic nature and pitch redundancies across strings.
+  The project involves developing a multimodal architecture combining deep learning techniques \cite{lecun2015deep, goodfellow2016deep} to process synchrnozied audio-visual data. This method represents an advancement over current transcription tools, which frequently fail to accurately capture guitar performances due to the instrument's polyphonic nature and pitch redundancies across strings.
 
 \section*{Objectives}
 \begin{enumerate}[noitemsep, topsep=0pt]
@@ -95,9 +98,9 @@ Class- 079BEIAB}
 \end{enumerate}
 
 \section*{Motivation}
-  Current automated transcription tools struggle with guitar audio due to the instrument's unique characteristics: six strings producing identical pitches with different timbres, creating a complex polyphonic landscape. When audio is damaged or scrambled, such as commonly found in legendary bands like AC/DC, Led Zeppelin's footage, conventional restoration methods fail because they lack musical context. This project addresses the inefficient, time-consuming process of manually transcribing guitar parts from degraded recordings.
+  Current automated transcription tools struggle with guitar audio due to the instrument's unique characteristics: six strings producing identical pitches with different timbres, creating a complex polyphonic landscape \cite{meseguer2020guitar}. When audio is damaged or scrambled, such as commonly found in legendary bands like AC/DC, Led Zeppelin's footage, conventional restoration methods fail because they lack musical context. This project addresses the inefficient, time-consuming process of manually transcribing guitar parts from degraded recordings.
 
-  The team itself comprising of musicians, often struggles to accurately determine the way guitar is played. There is a lack of accurate restoration for archival recordings or a way to salvage performances with technical issues. By leveraging visual information from video recordings, we can provide context that pure audio processing misses. Our approach offers a more accurate solution for guitarists needing to reconstruct damaged recordings, saving significant time while maintaining musical integrity. This project, and in part, research was conceptualized to serve as the foundation for advanced audio-visual restoration systems in musical applications.
+  The team itself comprising of musicians, often struggles to accurately determine the way guitar is played. There is a lack of accurate restoration for archival recordings or a way to salvage performances with technical issues \cite{rethage2018wavenet}. By leveraging visual information from video recordings, we can provide context that pure audio processing misses. Our approach offers a more accurate solution for guitarists needing to reconstruct damaged recordings, saving significant time while maintaining musical integrity. This project, and in part, research was conceptualized to serve as the foundation for advanced audio-visual restoration systems in musical applications.
 
 \section*{Implementation Plan}
 \begin{enumerate}[noitemsep, topsep=0pt]
@@ -128,7 +131,8 @@ Class- 079BEIAB}
     \draw [arrow] (reconstruct) -- (output);
   \end{tikzpicture}
   
-  \label{fig: Flowchart for Implementation Plan}
+  \caption{Proposed pipeline for guitar audio restoration using synchronized audio-visual data. The system processes broken audio alongside performance video to reconstruct missing or degraded audio segments.}
+  \label{fig:flowchart}
 \end{figure}
 
 \section*{Use Cases}
@@ -140,4 +144,10 @@ The proposed system is expected to be used by professional guitarists to restore
 
   \item Access to Cloud Computing - in case, the locally sourced GPUs are not able to suffice the expensive computations.
 \end{itemize}
+
+\section*{References}
+\begingroup
+\renewcommand{\section}[2]{}
+\bibliography{references}
+\endgroup
 \end{document}
