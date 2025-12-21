@@ -1,38 +1,36 @@
 \documentclass[12pt]{article}
-\usepackage{hyperref}
-\usepackage{amsmath, amssymb, amsfonts}
-\usepackage[left=2.54cm, top=1.5cm, right=1.5cm, bottom=1.5cm]{geometry}
-\usepackage{xcolor}
 \usepackage{graphicx}
-\usepackage{xparse}
-\usepackage{inconsolata}
-\usepackage{enumitem, float, tabularx}
-\parindent 0px
-\newcommand{\super}[1]{\textsuperscript{#1}}
-\newcommand{\sub}[1]{\textsubscript{#1}}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\usepackage{enumitem}
+\usepackage[left=2.54cm, top=1.5cm, right=1.5cm, bottom=1.5cm]{geometry}
+
+\tikzset{
+	process/.style={
+		rectangle,
+		minimum width=3cm,
+		minimum height=1cm,	
+		align=center,
+		draw=black,
+		fill=orange!30
+	},
+	io/.style={
+		rounded rectangle,
+		minimum width=3cm,
+		minimum height=1cm,
+		align=center,
+		draw=black,
+		fill=green!30,
+		rounded corners=10pt
+	},
+	arrow/.style={
+		thick,
+		->,
+		>=stealth
+	}
+}
+
 \newcommand{\enter}{\textcolor{white}{1}}
-\ExplSyntaxOn
-
-\NewDocumentCommand{\bo}{m}
- {
-   \bold_commas:n { #1 }
- }
-
-\cs_new:Npn \bold_commas:n #1
- {
-   \seq_set_split:Nnn \l_tmpa_seq { , } { #1 }
-   \seq_map_indexed_function:NN \l_tmpa_seq \__bold_commas_aux:nn
- }
-
-\cs_new:Npn \__bold_commas_aux:nn #1 #2
- {
-   \textbf{#2}
-   \int_compare:nNnTF { #1 } < { \seq_count:N \l_tmpa_seq }
-     { , }
-     { }
- }
-
-\ExplSyntaxOff
 
 \begin{document}
 \enter
@@ -81,9 +79,11 @@ Class- 079BEIAB}
 \end{itemize}
 
 \section*{Project Overview}
-There are many instances where a musical performance needs to be restored. Often people finding themselves in the need of reconstruction of lost or scratched audio. Using this scenario as the primary problem to be solved, this project proposes an AI/ML based solution to the problem.\\[1pt]
-In unconstrained audio recording environments, there are often limitations to the quality available in the recording setup, as well the recorded audio. This project focuses on guitar recordings. Post-processing of scrambled audio is limited by precisions of traditional methods, as the degraded quality doesn't allow for mixing, or enhancement by EQ'ing. The problem arises due to lack of musical context present in the enhancer or the frequency components being unbalanced for any adjustment during mixing. Thus, a more robust, as well as adaptive technique is required.\\[1pt]
-This project aims to restore said broken or scrambled audio with the aid of both, audio and visual information using concept of AUDEO[1] (\textit{reference}) extracted from stable guitar performance video.
+  Audio restoration in musical performances presents significant challenges, particularly when dealing with degraded recordings. This project addresses the reconstruction of lost or scrambled guitar audio using an AI/ML approach that leverages both audio and visual information. Traditional post-processing methods are often inadequate due to limitations in recording setups and the inherent complexity of guitar audio characteriscs and musical context.
+
+  Guitar audio restoration is complicated by the instrument's unique properties: six strings producing overlapping pitch ranges with distinct timbral qualities. This project proposes a novel solution inspired by the AUDEO framework, utilizing visual information from guitar performance videos to complement the damaged audio. By analyzing finger movements and correlating them with audio patterns, we aim to develop a robus, adaptive system capable of reconstructing missing or degraded audio segments. The apporach focuses on stabilized video performances to establish a foundation for more complex, real-world applications in the future.
+
+  The implementation involves developing a multimodal architecture combining deep learning techniques to process synchrnozied audio-visual data. This method represents an advancement over current transcription tools, which frequently fail to accurately capture guitar performances due to the instrument's polyphonic nature and pitch redundancies across strings.
 
 \section*{Objectives}
 \begin{enumerate}[noitemsep, topsep=0pt]
@@ -95,6 +95,9 @@ This project aims to restore said broken or scrambled audio with the aid of both
 \end{enumerate}
 
 \section*{Motivation}
+  Current automated transcription tools struggle with guitar audio due to the instrument's unique characteristics: six strings producing identical pitches with different timbres, creating a complex polyphonic landscape. When audio is damaged or scrambled, such as commonly found in legendary bands like AC/DC, Led Zeppelin's footage, conventional restoration methods fail because they lack musical context. This project addresses the inefficient, time-consuming process of manually transcribing guitar parts from degraded recordings.
+
+  The team itself comprising of musicians, often struggles to accurately determine the way guitar is played. There is a lack of accurate restoration for archival recordings or a way to salvage performances with technical issues. By leveraging visual information from video recordings, we can provide context that pure audio processing misses. Our approach offers a more accurate solution for guitarists needing to reconstruct damaged recordings, saving significant time while maintaining musical integrity. This project, and in part, research was conceptualized to serve as the foundation for advanced audio-visual restoration systems in musical applications.
 
 \section*{Implementation Plan}
 \begin{enumerate}[noitemsep, topsep=0pt]
@@ -108,6 +111,25 @@ This project aims to restore said broken or scrambled audio with the aid of both
 
   \item Rate of success of reconstructed audio is measured against the expected outcome.
 \end{enumerate}
+
+\begin{figure}[h]
+  \centering
+
+  \begin{tikzpicture}[node distance=0.5cm]
+    \node (input) [io] {Input: Broken Audio + Video};
+    \node (preprocess) [process, below=of input] {Preprocessing \& Feature Extraction};
+    \node (model) [process, below=of preprocess] {Multimodal Model Processing};
+    \node (reconstruct) [process, below=of model] {Audio Reconstruction};
+    \node (output) [io, below=of reconstruct] {Output: Restored Audio};
+
+    \draw [arrow] (input) -- (preprocess);
+    \draw [arrow] (preprocess) -- (model);
+    \draw [arrow] (model) -- (reconstruct);
+    \draw [arrow] (reconstruct) -- (output);
+  \end{tikzpicture}
+  
+  \label{fig: Flowchart for Implementation Plan}
+\end{figure}
 
 \section*{Use Cases}
 The proposed system is expected to be used by professional guitarists to restore broken or scrambled guitar audio of their A/V recordings.
