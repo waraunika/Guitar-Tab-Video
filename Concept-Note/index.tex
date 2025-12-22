@@ -1,18 +1,29 @@
 \documentclass[12pt]{article}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usepackage{cite}
 \usepackage{url}
-\bibliographystyle{plain}
+\usepackage[natbibapa]{apacite}
+\bibliographystyle{apacite}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning}
 \usepackage{enumitem}
 \usepackage[left=2.54cm, top=1.5cm, right=1.5cm, bottom=1.5cm]{geometry}
+\usepackage{hyperref}
+
+% Hyperref settings for clickable links
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=red,
+	urlcolor=cyan,
+	pdftitle={Guitar Audio Restoration Using A/V Deep Learning},
+	pdfauthor={Anurag Shrestha et al.}
+}
 
 \tikzset{
 	process/.style={
 		rectangle,
 		minimum width=3cm,
-		minimum height=1cm,	
+		minimum height=1cm,    
 		align=center,
 		draw=black,
 		fill=orange!30
@@ -36,118 +47,109 @@
 \newcommand{\enter}{\textcolor{white}{1}}
 
 \begin{document}
-\enter
-\vspace{1cm}
-\begin{center}
-
-\huge{\textbf{Tribhuvan University}}\\
-\LARGE{Institute of Engineering}\\
-\LARGE{Pulchowk Campus}\\
-
-\vspace{1cm}
-\includegraphics[width=2.5in]{TU_Logo.png}\\[10pt]
-\begin{center}
-{\centering {\large Concept Note for:\\}}
-\rule{12cm}{0.4pt}
-\\[10pt]\textbf{Guitar Audio Restoration\\Using Video and Broken Audio}\\
-\rule{12cm}{0.4pt}
-\end{center}
-\end{center}
-\vspace{1cm}
-
-{\Large \underline{Submitted by}:} \hspace{7.5cm}{\Large \underline{Submitted to}:}\\[4pt]
-{\large Anurag Shrestha \hspace{1.2cm} (007) \hspace{4.1cm} Department of Electronics\\
-Arun Pankaj Bhatta \hspace{0.4cm} (008) \hspace{4.1cm} \& Computer Engineering\\
-Bhushan Nepal \hspace{1.6cm} (014) \\
-Prajit Thapa \hspace{2cm} (023) \\
-Class- 079BEIAB}
-
-\pagebreak
-
-\section*{Project Title}
-{\large{\textbf{Guitar Audio Restoration Using Video and Broken Audio}}
-
-\section*{Project Cluster}
-\begin{itemize}[noitemsep, topsep=0pt]
-    \item AIML
-    \item ANLP
-\end{itemize}
-
-\section*{Team Members}
-\begin{itemize}[noitemsep, topsep=0pt]
-    \item Anurag Shrestha \hspace{1.8cm} (079BEI007)
-    \item Arun Pankaj Bhatta \hspace{1cm} (079BEI008)
-    \item Bhushan Nepal \hspace{2.15cm} (079BEI014)
-    \item Prajit Thapa \hspace{2.6cm} (079BEI023)
-\end{itemize}
-
-\section*{Project Overview}
-  Audio restoration in musical performances presents significant challenges, particularly when dealing with degraded recordings \cite{benetos2019automatic}. This project addresses the reconstruction of lost or scrambled guitar audio using an AI/ML approach that leverages both audio and visual information. Traditional post-processing methods are often inadequate due to limitations in recording setups and the inherent complexity of guitar audio characteriscs and musical context.
-
-  Guitar audio restoration is complicated by the instrument's unique properties: six strings producing overlapping pitch ranges with distinct timbral qualities \cite{meseguer2020guitar}. This project proposes a novel solution inspired by the AUDEO framework \cite{su2020audeo}, utilizing visual information from guitar performance videos to complement the damaged audio. By analyzing finger movements and correlating them with audio patterns, we aim to develop a robus, adaptive system capable of reconstructing missing or degraded audio segments. The apporach focuses on stabilized video performances to establish a foundation for more complex, real-world applications in the future.
-
-  The project involves developing a multimodal architecture combining deep learning techniques \cite{lecun2015deep, goodfellow2016deep} to process synchrnozied audio-visual data. This method represents an advancement over current transcription tools, which frequently fail to accurately capture guitar performances due to the instrument's polyphonic nature and pitch redundancies across strings.
-
-\section*{Objectives}
-\begin{enumerate}[noitemsep, topsep=0pt]
-  \item To analyze characteristics of broken/scrambled guitar audio.
-
-  \item To analyze finger movement via Support Vector Mapping (SVM).
-
-  \item To construct the missing portion or reconstruct degraded portion of guitar audio.
-\end{enumerate}
-
-\section*{Motivation}
-  Current automated transcription tools struggle with guitar audio due to the instrument's unique characteristics: six strings producing identical pitches with different timbres, creating a complex polyphonic landscape \cite{meseguer2020guitar}. When audio is damaged or scrambled, such as commonly found in legendary bands like AC/DC, Led Zeppelin's footage, conventional restoration methods fail because they lack musical context. This project addresses the inefficient, time-consuming process of manually transcribing guitar parts from degraded recordings.
-
-  The team itself comprising of musicians, often struggles to accurately determine the way guitar is played. There is a lack of accurate restoration for archival recordings or a way to salvage performances with technical issues \cite{rethage2018wavenet}. By leveraging visual information from video recordings, we can provide context that pure audio processing misses. Our approach offers a more accurate solution for guitarists needing to reconstruct damaged recordings, saving significant time while maintaining musical integrity. This project, and in part, research was conceptualized to serve as the foundation for advanced audio-visual restoration systems in musical applications.
-
-\section*{Implementation Plan}
-\begin{enumerate}[noitemsep, topsep=0pt]
-  \item Data collection and dataset preparation of intact recorded audio for training, scrambled recorded audio for testing, with intact video for both training and audio. 
-
-  \item Development of an Audio/Visual Architecture of proposed Model with various concepts such as DLL, CNN, FTFT, etc. to train and test the data on.
-
-  \item Training and optimization of the proposed Model with the dataset and validation with human supervising.
-
-  \item Model testing and evaluation against scrambled audio.
-
-  \item Rate of success of reconstructed audio is measured against the expected outcome.
-\end{enumerate}
-
-\begin{figure}[h]
-  \centering
-
-  \begin{tikzpicture}[node distance=0.5cm]
-    \node (input) [io] {Input: Broken Audio + Video};
-    \node (preprocess) [process, below=of input] {Preprocessing \& Feature Extraction};
-    \node (model) [process, below=of preprocess] {Multimodal Model Processing};
-    \node (reconstruct) [process, below=of model] {Audio Reconstruction};
-    \node (output) [io, below=of reconstruct] {Output: Restored Audio};
-
-    \draw [arrow] (input) -- (preprocess);
-    \draw [arrow] (preprocess) -- (model);
-    \draw [arrow] (model) -- (reconstruct);
-    \draw [arrow] (reconstruct) -- (output);
-  \end{tikzpicture}
-  
-  \caption{Proposed pipeline for guitar audio restoration using synchronized audio-visual data. The system processes broken audio alongside performance video to reconstruct missing or degraded audio segments.}
-  \label{fig:flowchart}
-\end{figure}
-
-\section*{Use Cases}
-The proposed system is expected to be used by professional guitarists to restore broken or scrambled guitar audio of their A/V recordings.
-
-\section*{Resources Required}
-\begin{itemize}[noitemsep]
-  \item Powerful GPUs - For training the proposed model.
-
-  \item Access to Cloud Computing - in case, the locally sourced GPUs are not able to suffice the expensive computations.
-\end{itemize}
-
-\section*{References}
-\begingroup
-\renewcommand{\section}[2]{}
-\bibliography{references}
-\endgroup
+	\thispagestyle{empty}
+	\enter
+	\vspace{1cm}
+	\begin{center}
+		
+		\huge{\textbf{Tribhuvan University}}\\
+		\LARGE{Institute of Engineering}\\
+		\LARGE{Pulchowk Campus}\\
+		
+		\vspace{1cm}
+		\includegraphics[width=2.5in]{TU_Logo.png}\\[10pt]
+		\begin{center}
+			{\centering {\large Concept Note for:\\}}
+			\rule{12cm}{0.4pt}
+			\\[10pt]\textbf{Guitar Audio Restoration\\Using A/V Deep Learning}\\
+			\rule{12cm}{0.4pt}
+		\end{center}
+	\end{center}
+	\vspace{1cm}
+	
+	{\Large \underline{Submitted by}:} \hspace{7.5cm}{\Large \underline{Submitted to}:}\\[4pt]
+	{\large Anurag Shrestha \hspace{1.2cm} (007) \hspace{4.1cm} Department of Electronics\\
+		Arun Pankaj Bhatta \hspace{0.4cm} (008) \hspace{4.1cm} \& Computer Engineering\\
+		Bhushan Nepal \hspace{1.6cm} (014) \\
+		Prajit Thapa \hspace{2cm} (023) \\
+		Class- 079BEIAB}
+	
+	\pagebreak
+	
+	\section*{Project Title}
+	{\large{\textbf{Guitar Audio Restoration Using A/V Deep Learning}}}
+	
+	\section*{Project Cluster}
+	\begin{itemize}[noitemsep, topsep=0pt]
+		\item AIML
+		\item ANLP
+		\item IPCV
+	\end{itemize}
+	
+	\section*{Team Members}
+	\begin{itemize}[noitemsep, topsep=0pt]
+		\item Anurag Shrestha \hspace{1.65cm} (079BEI007)
+		\item Arun Pankaj Bhatta \hspace{1cm} (079BEI008)
+		\item Bhushan Nepal \hspace{1.95cm} (079BEI014)
+		\item Prajit Thapa \hspace{2.3cm} (079BEI023)
+	\end{itemize}
+	
+	\section*{Project Overview}
+  Audio restoration in musical performances presents significant challenges, particularly when dealing with degraded recordings (\cite{benetos2019automatic}). This project addresses the reconstruction of lost or scrambled guitar audio using an AI/ML approach that leverages both audio and visual information. Traditional post-processing methods are often inadequate due to limitations in recording setups and the inherent complexity of guitar audio characteristics and musical context.
+	
+  Guitar audio restoration is complicated by the instrument's unique properties: six strings producing overlapping pitch ranges with distinct timbral qualities (\cite{meseguer2020guitar}). This project proposes a novel solution inspired by the AUDEO framework (\cite{su2020audeo}), utilizing visual information from guitar performance videos to complement the damaged audio. By analyzing finger movements and correlating them with audio patterns, we aim to develop a robust, adaptive system capable of reconstructing missing or degraded audio segments. The approach focuses on stabilized video performances to establish a foundation for more complex, real-world applications in the future.
+	
+  The project involves developing a multimodal architecture combining deep learning techniques (\cite{lecun2015deep, goodfellow2016deep}) to process synchronized audio-visual data. This method represents an advancement over current transcription tools, which frequently fail to accurately capture guitar performances due to the instrument's polyphonic nature and pitch redundancies across strings.
+	
+	\section*{Objectives}
+	\begin{enumerate}[noitemsep, topsep=0pt]
+		\item To analyze characteristics of broken/scrambled guitar audio.
+		\item To analyze finger movement via Support Vector Mapping (SVM).
+		\item To construct the missing portion or reconstruct degraded portion of guitar audio.
+	\end{enumerate}
+	
+	\section*{Motivation}
+  Current automated transcription tools struggle with guitar audio due to the instrument's unique characteristics: six strings producing identical pitches with different timbres, creating a complex polyphonic landscape (\cite{meseguer2020guitar}). When audio is damaged or scrambled, such as commonly found in legendary bands like AC/DC, Led Zeppelin's footage, conventional restoration methods fail because they lack musical context. This project addresses the inefficient, time-consuming process of manually transcribing guitar parts from degraded recordings.
+	
+  The team itself comprising of musicians, often struggles to accurately determine the way guitar is played. There is a lack of accurate restoration for archival recordings or a way to salvage performances with technical issues (\cite{rethage2018wavenet}). By leveraging visual information from video recordings, we can provide context that pure audio processing misses. Our approach offers a more accurate solution for guitarists needing to reconstruct damaged recordings, saving significant time while maintaining musical integrity. This project, and in part, research was conceptualized to serve as the foundation for advanced audio-visual restoration systems in musical applications.
+	
+	\section*{Implementation Plan}
+	\begin{enumerate}[noitemsep, topsep=0pt]
+		\item Data collection and dataset preparation of intact recorded audio for training, scrambled recorded audio for testing, with intact video for both training and audio. 
+		\item Development of an Audio/Visual Architecture of proposed Model with various concepts such as DLL, CNN, FTFT, etc. to train and test the data on.
+		\item Training and optimization of the proposed Model with the dataset and validation with human supervising.
+		\item Model testing and evaluation against scrambled audio.
+		\item Rate of success of reconstructed audio is measured against the expected outcome.
+	\end{enumerate}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[node distance=0.5cm]
+			\node (input) [io] {Input: Broken Audio + Video};
+			\node (preprocess) [process, below=of input] {Preprocessing \& Feature Extraction};
+			\node (model) [process, below=of preprocess] {Multimodal Model Processing};
+			\node (reconstruct) [process, below=of model] {Audio Reconstruction};
+			\node (output) [io, below=of reconstruct] {Output: Restored Audio};
+			
+			\draw [arrow] (input) -- (preprocess);
+			\draw [arrow] (preprocess) -- (model);
+			\draw [arrow] (model) -- (reconstruct);
+			\draw [arrow] (reconstruct) -- (output);
+		\end{tikzpicture}
+		
+		\caption{Proposed pipeline for guitar audio restoration using synchronized audio-visual data. The system processes broken audio alongside performance video to reconstruct missing or degraded audio segments.}
+		\label{fig:flowchart}
+	\end{figure}
+	
+	\section*{Use Cases}
+	The proposed system is expected to be used by professional guitarists to restore broken or scrambled guitar audio of their A/V recordings.
+	
+	\section*{Resources Required}
+	\begin{itemize}[noitemsep]
+		\item Powerful GPUs - For training the proposed model.
+		\item Access to Cloud Computing - in case, the locally sourced GPUs are not able to suffice the expensive computations.
+	\end{itemize}
+	
+	\bibliography{references}
+	
 \end{document}
