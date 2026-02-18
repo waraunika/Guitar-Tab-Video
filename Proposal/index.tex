@@ -1,0 +1,300 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[natbibapa]{apacite}
+\bibliographystyle{apacite}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\usepackage{enumitem}
+\usepackage[left=2.54cm, top=1.5cm, right=1.5cm, bottom=1.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{pgfgantt}
+\usepackage{amsmath, amssymb}
+
+% Hyperref settings for clickable links
+\hypersetup{
+	colorlinks=true,
+	linkcolor=blue,
+	citecolor=red,
+	urlcolor=cyan,
+	pdftitle={Guitar Audio Restoration Using A/V Deep Learning},
+	pdfauthor={Anurag Shrestha et al.}
+}
+
+\tikzset{
+	process/.style={
+		rectangle,
+		minimum width=3cm,
+		minimum height=1cm,    
+		align=center,
+		draw=black,
+		fill=orange!30
+	},
+	io/.style={
+		rectangle,
+		minimum width=3cm,
+		minimum height=1cm,
+		align=center,
+		draw=black,
+		fill=green!30,
+		rounded corners=10pt
+	},
+	arrow/.style={
+		thick,
+		->,
+		>=stealth
+	}
+}
+
+\newcommand{\enter}{\textcolor{white}{1}}
+
+\begin{document}
+
+	\thispagestyle{empty}
+    \enter
+    \vspace{1cm}
+    \begin{center}
+
+        \includegraphics[width=1.5in]{TU_Logo.png}\\[10pt]
+                
+        
+        \huge{\textbf{Tribhuvan University}}\\
+        \Large{Institute of Engineering}\\
+        \Large{Pulchowk Campus}\\
+        
+        
+        \begin{center}
+			\Large A\\
+            {\centering {\Large PROJECT PROPOSAL\\}}
+            {\centering {\Large ON\\}}
+            
+            \Large {GUITAR AUDIO RESTORATION\\USING A/V DEEP LEARNING}\\
+            
+            \vspace{1cm}
+            
+            {\centering {\Large \textbf{SUBMITTED BY:}\\}}
+            {\centering {\Large ANURAG SHRESTHA (PUL079BEI007)\\}}
+            {\centering {\Large ARUN PANKAJ BHATTA(PUL079BEI008)\\}}
+            {\centering {\Large BHUSHAN NEPAL(PUL079BEI014)\\}}
+            {\centering {\Large PRAJIT THAPA(PUL079BEI023)\\}}
+            \vspace{1cm}
+            {\centering {\Large \textbf{SUBMITTED TO:}\\}}
+            {\centering {\Large DEPARTMENT OF ELECTRONICS \& COMPUTER ENGINEERING\\}}
+        \end{center}
+        
+    \end{center}
+    
+    
+    \pagebreak
+
+	\section*{Acknowledgement}
+		The research team would like to express sincere gratitude to the Department of Electronics and Computer Engineering, Institute of Engineering, Pulchowk Campus, for providing the academic foundation and institutional resources essential for this technical investigation. We are profoundly thankful to our supervising professors and lecturers for their expert guidance, insightful feedback, and unwavering support throughout the research and development phases of this project.
+
+		Special appreciation is extended to the Institute of Engineering and Tribhuvan University for maintaining comprehensive academic resources, including both physical archives and digital research databases, which provided the primary technical foundation for this analytical and prototype-based investigation. We also acknowledge the broader electronics engineering community, along with researchers in artificial intelligence, machine learning, and audio signal processing, whose published work has expanded the available knowledge base in this domain.
+
+		We extend our thanks to our peers in the electronics engineering department and fellow students at Pulchowk Campus for their constructive discussions, technical perspectives, and collaborative engagement during various stages of this project.
+
+		Finally, we acknowledge the creators of the open-source tools and libraries that facilitated our implementation work, including but not limited to PyTorch, TensorFlow, and various audio processing frameworks that were instrumental in our experimental setup.
+
+		\pagebreak
+
+	\section*{Abstract}
+		This work addresses the challenge of restoring degraded or incomplete guitar recordings through a multimodal deep learning framework. While existing audio-from-video synthesis approaches often lack musical context, our method leverages synchronized visual performance data alongside partially available audio signals to enhance reconstruction accuracy. The audio maybe corrupted in the sense that, it has partial data loss, or clip distortion or excessive white noise or any combination of them. The system processes guitar performance videos to extract finger placements, hand movements, and playing techniques, while simultaneously analyzing spectral patterns from corrupted audio segments. This dual-modality approach enables inference of missing audio components with consideration of nuanced performance attributes including articulation, picking patterns, and strumming techniques. Focused specifically on guitar performances, our solution aims to assist musicians and audio archivists in recovering authentic performances from damaged recordings with greater fidelity than current alternatives. By integrating both visual and auditory contexts, we provide a more comprehensive foundation for audio restoration, advancing musical heritage preservation and performance analysis capabilities.
+
+		\pagebreak
+	
+	% ==================== TABLE OF CONTENTS ====================
+	\tableofcontents
+	\thispagestyle{empty} % No page number on TOC page
+	\newpage
+	\setcounter{page}{1}
+	% ===========================================================
+	
+	\section{Introduction}
+		\subsection{Background}
+			In recent years, audio restoration in musical performances has gained significant attention due to the growing need to reconstruct high-quality sound from degraded recordings. Traditional audio post-processing techniques often struggle to recover damaged or scrambled guitar recordings because of recording limitations and the complex acoustic characteristics of guitar sounds. These challenges have encouraged the development of advanced AI and machine learning approaches that utilize multiple data modalities to improve restoration accuracy.
+
+			Guitar audio restoration is particularly challenging due to the instrument's structural and acoustic properties. The six strings produce overlapping pitch ranges and distinct timbral qualities, making it difficult to accurately reconstruct missing or corrupted audio segments. Conventional transcription and restoration tools frequently fail to capture the polyphonic nature of guitar performances and pitch redundancies across strings, reducing the reliability of reconstructed audio.
+
+			Recent developments in multimodal learning have shown that combining audio and visual information can significantly enhance restoration performance. Inspired by frameworks such as AUDEO, this project proposes using visual cues from guitar performance videos to support damaged audio reconstruction. By analyzing finger placements and hand movements and correlating them with audio patterns, the system aims to reconstruct degraded audio segments more effectively. The project focuses on developing a multimodal deep learning architecture capable of processing synchronized audio-visual data to improve the accuracy and robustness of guitar audio restoration.
+	
+		\subsection{Problem statements}
+			Restoring damaged or unclear guitar recordings remains a difficult task for both musicians and audio engineers. Existing automated transcription and restoration tools often fail to accurately interpret guitar performances because of the instrument’s complex nature. A single musical note can be played at different positions on the guitar, producing the same pitch but with varying tonal qualities. This overlapping pitch structure creates a highly polyphonic sound environment that current audio-only processing techniques struggle to analyze, especially when recordings are distorted, scrambled, or partially lost.
+
+			This issue is particularly noticeable in older or archival recordings where technical limitations, recording noise, or equipment failure have degraded the audio quality. In such cases, musicians are often forced to manually analyze and transcribe guitar parts by listening repeatedly, which is time-consuming and still prone to inaccuracies. Even experienced guitarists face difficulty in correctly identifying playing techniques, finger positions, and performance nuances from damaged audio alone. There is currently a lack of efficient and reliable systems that can restore or reconstruct degraded guitar recordings while preserving musical authenticity.
+			
+			Therefore, there is a need for an intelligent restoration approach that incorporates additional contextual information beyond audio signals. Integrating visual data from performance videos, such as hand and finger move ments, could provide valuable insights to improve reconstruction accuracy and support musicians in recovering lost or corrupted guitar performances.
+			
+		\pagebreak
+		\subsection{Objectives}
+			\begin{enumerate}[noitemsep, topsep=0pt]
+				\item To analyze characteristics of broken/scrambled guitar audio.
+				\item To analyze finger movement via MediaPipe.
+				\item To construct the missing portion or reconstruct degraded portion of guitar audio.
+			\end{enumerate}
+	
+		\subsection{Scope}
+			This project focuses on developing an AI-based multimodal system for restoring degraded or partially lost guitar audio by utilizing both audio and visual performance data. The primary scope includes designing and implementing a deep learning framework capable of analyzing synchronized guitar performance videos and corresponding audio recordings. The system will focus on detecting finger placements, hand movements, and playing techniques from stabilized video recordings and mapping them to their respective audio outputs.
+
+			The project is limited to guitar performances and does not aim to restore audio for other musical instruments at this stage. It will primarily work with controlled or stabilized video recordings to ensure accurate synchronization between audio and visual data. The proposed system aims to reconstruct missing or distorted audio segments while preserving musical quality and performance authenticity. Additionally, the project will evaluate the effectiveness of the multimodal approach by comparing reconstructed audio with original recordings. The research is intended to serve as a foundation for future development of advanced audio-visual restoration systems applicable to real-world musical and archival restoration scenarios.
+  
+	\section{Literature Review}
+		\subsection{Related Work}
+			Existing research directly addressing the specific problem of multimodal guitar audio restoration from both corrupted audio and synchronized video remains limited. Consequently, this project requires substantial foundational development. However, related work in adjacent domains provides valuable context. The most closely aligned research is the Audeo system by Su, Liu, and Shlizerman (\cite{su2020audeo}), which focuses on audio synthesis from silent piano performance videos. Audeo operates by extracting visual information from a top-down video perspective using a deep residual network, predicting key presses via a Video2Roll network, and refining the output with a Generative Adversarial Network (GAN) (\cite{goodfellow2014gan}) before synthesizing MIDI-based audio.
+
+			In the domain of guitar performance analysis, several approaches have been proposed. Research in combined audio and video analysis (\cite{hrybyk2010combined, perez2015estimation}) and automatic music transcription (\cite{goldstein2018guitar, barbancho2012guitar, paleari2008audio}) has achieved varying degrees of success. These works primarily focus on tasks such as chord identification, fingering recognition, or score transcription from either audio or video streams independently. A significant distinction between the proposed system and these related works is the explicit incorporation and utilization of existing, albeit corrupted, audio as a primary input signal.
+
+			To the best of our knowledge, no existing architecture has been proposed for the specific problem of audio restoration where the model must synthesize missing or degraded segments by reconciling uniquely positioned multimodal clues. In our formulation, the corrupted audio-containing gaps, clipping distortion, or noise, serves as a foundational blueprint for reconstruction. The output is not generated solely from visual information but is instead inferred by conditioning on both the available audio context and the synchronized visual performance data, representing a novel synthesis of these two modalities for restoration.
+
+		\subsection{Related Theory}
+			\begin{enumerate}
+				\item \textbf{Short-Time Fourier Transform (STFT)}: The Short-Time Fourier Transform (STFT) is a signal processing technique for analyzing non-stationary signals, such as audio, by computing the Fourier transform of short, overlapping windowed segments. This yields a time-frequency representation known as a spectrogram. Mathematically, for a discrete signal $x[n]$, the STFT is defined as:
+				\[ \textnormal{STFT}\{x[n]\}(m,\omega) = \sum_{n=-\infty}^{\infty} x[n] \cdot w[n - m] \cdot e^{-j\omega n} \]
+				where $w[n]$ is a finite-length window function, $m$ is the time index (frame), and $\omega$ is the angular frequency.
+
+				\item \textbf{Spectrogram}: The magnitude of the STFT yields the spectrogram, a two-dimensional representation with time on one axis and frequency on the other, where intensity corresponds to magnitude. This representation preserves the temporal locality of spectral events. The spectrogram can be treated as a 2D image and processed using convolutional neural networks (CNNs), analogous to image recognition tasks.
+
+				\item \textbf{Mel Scale and Mel Spectrogram}: Standard spectrograms employ a linear frequency scale, which does not align with human auditory perception, as hearing sensitivity is approximately logarithmic. To address this, the mel scale, a perceptual pitch scale developed through psychoacoustic experiments by Stevens et al. in the 1930s (\cite{stevens1937mel}), is widely adopted. While some criticisms of the original methodology exist (\cite{GREENWOOD1997199}), the mel scale remains prevalent in audio machine learning. The conversion from linear frequency $f$ (in Hz) to mel is defined as:
+				\[ \textnormal{mel}(f) = 2595 \log_{10}\left(1 + \frac{f}{700}\right) \]
+				A mel spectrogram applies a filter bank warped to the mel scale, providing higher resolution in lower frequency bands (where pitch perception is more acute) and lower resolution at higher frequencies. This concentrates information in perceptually salient frequency regions, making it a more effective input representation for neural networks.
+
+				\item \textbf{Convolutional Neural Networks (CNNs)}: Convolutional Neural Networks (CNNs) (\cite{lecun1989deep}) are a specialized class of neural networks designed for processing data with grid-like topology, such as time series (1D grids) or images (2D grids). The network employs the mathematical operation of convolution, enabling efficient feature extraction through local connectivity and parameter sharing. Originally applied to handwritten digit recognition, CNNs are highly effective for spectrogram-based audio analysis, as the spectrogram's time-frequency structure resembles an image. Training a CNN for audio tasks therefore involves converting the audio signal into a suitable 2D representation, typically a (mel) spectrogram, where the x-axis represents time, the y-axis represents frequency, and color intensity corresponds to spectral amplitude.
+			\end{enumerate}
+
+	\section{Proposed Methodology}
+		We propose a multimodal audio inpainting system that leverages synchronized video information to reconstruct missing or degraded audio segments. The framework employs a conditional generative model architecture to bridge visual performance cues with acoustic synthesis. Unlike traditional audio-only inpainting methods, our approach explicitly conditions on temporally aligned visual features, enabling visually informed audio reconstruction, particularly valuable for musical performances where visual gestures strongly correlate with produced sounds. A prerequisite for this method is that the input video is sufficiently stabilized to allow for consistent feature extraction.
+
+		\textbf{Phase 1: Dataset Construction}
+		\begin{itemize}[noitemsep]
+			\item Let $\mathcal{D} = \{ (V_i, A_i) \}_{i=1}^N$ represent a dataset of $N$ synchronized guitar performance videos $V_i$ with corresponding clean audio tracks $A_i$.
+			\item For each training sample $(V, A)$:
+			\begin{enumerate}[noitemsep, topsep=0pt]
+				\item \textbf{Generate Random Audio Gaps}: Select $k$ temporal segments $\{t_j^{\textnormal{start}}, t_j^{\textnormal{end}}\}_{j=1}^k$, where each gap length $\ell_j = t_j^{\textnormal{end}} - t_j^{\textnormal{start}}$ is sampled uniformly from $[100, 500]$ ms.
+				\item \textbf{Create Corrupted Audio}: $A^{\textnormal{corr}} = \textnormal{Mask}(A, M)$, where $M$ is a binary mask with $M(t) = 0$ for $t \in \textnormal{gaps}$, and $M(t) = 1$ otherwise.
+				\item \textbf{Extract Visual Features}: $\mathbf{F}_V = \Phi_{\textnormal{vis}}(V)$, where $\Phi_{\textnormal{vis}}$ is a visual encoder extracting temporally aligned features (e.g., a guitar roll representation or hand/finger positions).
+				\item \textbf{Convert to Spectral Representation}: $\mathbf{S}^{\textnormal{gt}} = \Psi(A)$ and $\mathbf{S}^{\textnormal{corr}} = \Psi(A^{\textnormal{corr}})$, where $\Psi$ is the chosen spectral transform operator.
+			\end{enumerate}
+			\item The resulting training tuple is:
+			\[ \mathcal{T} = \left( \mathbf{S}^{\textnormal{corr}}, M, \mathbf{F}_V, \mathbf{S}^{\textnormal{gt}} \right) \]
+		\end{itemize}
+
+		\textbf{Phase 2: Audio Representation Selection}
+		\begin{itemize}[noitemsep]
+			\item \textit{Option A: Spectrogram Inpainting (Recommended Approach)}\\
+			$\Psi_{\textnormal{mel}}(A) = \textnormal{Log-Mel}\left(|\textnormal{STFT}(A)|^2 + \epsilon\right)$
+			\begin{itemize}[noitemsep]
+				\item \textbf{STFT}: Short-Time Fourier Transform with window size $W$ and hop length $H$.
+				\item \textbf{Mel}: Application of a mel filter bank with $B$ bands.
+				\item \textbf{Log Compression}: $\log(\cdot + \epsilon)$ for dynamic range compression.
+			\end{itemize}
+			\textbf{Advantages}: The resulting 2D structure is compatible with CNN architectures; it offers lower dimensionality than raw waveforms; it is perceptually aligned via mel scaling; and it provides an easier optimization landscape.
+			
+			\item \textit{Option B: Waveform Inpainting (Deferred)}\\
+			$\Psi_{\textnormal{waveform}}(A) = A \in \mathbb{R}^L$\\
+			This approach presents higher difficulty due to the precise temporal resolution and phase coherence requirements for high-quality audio reconstruction.
+		\end{itemize}
+
+		\textbf{Phase 3: Visual Conditioning Architecture}
+		\begin{itemize}[noitemsep]
+			\item Let $\Phi_{\textnormal{vis}}$ denote the visual feature extractor, with two primary implementation options:
+			\begin{itemize}[noitemsep]
+				\item \textbf{Option 1: Guitar Roll Encoding}: Extract a discrete representation of the fretboard state (string and fret positions) over time.
+				\item \textbf{Option 2: Deep Visual Features}: Utilize a pre-trained CNN (e.g., ResNet) followed by temporal pooling to extract spatio-temporal features from video frames.
+			\end{itemize}
+			The visual features $\mathbf{F}_V$ are temporally aligned with the audio spectrogram frames to enable cross-modal conditioning.
+		\end{itemize}
+
+		\textbf{End Product}
+		The trained model functions as a conditional generator. Given a corrupted audio spectrogram $\mathbf{S}^{\textnormal{corr}}$, its corresponding mask $M$, and synchronized visual features $\mathbf{F}_V$, the model predicts the complete spectrogram $\mathbf{S}^{\textnormal{pred}}$. The final audio waveform is reconstructed via an inverse spectral transform (e.g., Griffin-Lim algorithm or a neural vocoder). The model's objective is to synthesize acoustically plausible and musically coherent audio for the missing regions, informed by both the surrounding audio context and the visual performance data.
+
+	\section{Proposed System Design}
+		\begin{figure}[H]
+			\centering
+			
+			\begin{tikzpicture}[node distance=0.5cm]
+			\node (input) [io] {Input: Damaged audio spectrogram + Video frames};
+			\node (preprocess) [process, below=of input] {Audio Encoder: CNN to extract audio features \\ Video Encoder: 3D-CNN to extract spatio-temporal features};
+			\node (model) [process, below=of preprocess] {Fusion Layer: combines audio + video features};
+			\node (reconstruct) [process, below=of model] {Reconstructs clean spectrogram};
+			\node (output) [io, below=of reconstruct] {Output: Clean Audio Spectrogram};
+			\node (output2) [io, below=of output] {Vocoder: Converts spectrogram to audio};
+			
+			
+			\draw [arrow] (input) -- (preprocess);
+			\draw [arrow] (preprocess) -- (model);
+			\draw [arrow] (model) -- (reconstruct);
+			\draw [arrow] (reconstruct) -- (output);
+			\draw [arrow] (output) -- (output2);
+			\end{tikzpicture}
+		
+			\caption{Proposed pipeline for guitar audio restoration using synchronized audio-visual data. The system processes broken audio alongside performance video to reconstruct missing or degraded audio segments.}
+			\label{fig:flowchart}
+		\end{figure}
+
+	\section{Timeline}
+		\begin{figure}[H]
+			\centering
+			\begin{ganttchart}[
+				vgrid,
+				hgrid,
+				title/.style={draw=none, fill=none},
+				title label font=\bfseries,
+				bar/.style={draw=black, fill=blue!10},
+				bar height=0.4,
+				bar label font=\small,
+				group/.style={draw=black, fill=blue!30},
+				group height=0.6,
+				group label font=\bfseries\small,
+				milestone/.style={draw=black, fill=red},
+				milestone label font=\scriptsize\bfseries,
+				y unit chart=0.5cm,
+				x unit=0.5cm
+			]{1}{22}
+				
+				\gantttitle{January}{5}
+				\gantttitle{February}{4}
+				\gantttitle{March}{4}
+				\gantttitle{April}{5}
+				\gantttitle{May}{4}\\
+				
+				% Tasks
+				\ganttgroup{Phase 1: Research}{1}{4} \\
+				\ganttbar{Brainstorming}{1}{2} \\
+				\ganttbar{Literature Review}{2}{4} \\
+				\ganttbar{Methodology}{3}{4} \\
+				
+				\ganttgroup{Phase 2: Development}{4}{10} \\
+				\ganttbar{Dataset Creation}{4}{6} \\
+				\ganttbar{Model Design}{6}{8} \\
+				\ganttbar{Implementation}{8}{10} \\
+				
+				\ganttgroup{Phase 3: Experimentation}{10}{15} \\
+				\ganttbar{Baseline Tests}{10}{12} \\
+				\ganttbar{Model Training}{12}{14} \\
+				\ganttbar{Evaluation}{14}{15} \\
+				
+				\ganttgroup{Phase 4: Refinement}{15}{18} \\
+				\ganttbar{Debugging}{15}{16} \\
+				\ganttbar{Optimization}{16}{18} \\
+				
+				\ganttgroup{Phase 5: Deployment}{18}{20} \\
+				\ganttbar{Deployment}{18}{19} \\
+				\ganttbar{Documentation}{19}{20} \\
+				
+				% Milestones
+				\ganttmilestone{Proposal}{6}\\
+				\ganttmilestone{Prototype}{10}\\
+				\ganttmilestone{Results}{15}\\
+				\ganttmilestone{Final Model}{18}\\
+				\ganttmilestone{Completion}{20}
+				
+			\end{ganttchart}
+			
+			\caption{Proposed Timeline for guitar audio restoration using synchronized audio-visual data}
+			\label{fig:ganttchart}
+		\end{figure}
+
+	\bibliography{references}
+	
+\end{document}
